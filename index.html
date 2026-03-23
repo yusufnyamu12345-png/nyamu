@@ -1,1 +1,74 @@
+# Rice Store Inventory System
 
+class RiceStore:
+    def __init__(self):
+        # Initial stock (in kg)
+        self.stock = {
+            "Basmati": 100,
+            "Jasmine": 80,
+            "Brown": 60
+        }
+        self.low_stock_limit = 20
+
+    def show_stock(self):
+        print("\nCurrent Stock:")
+        for rice, qty in self.stock.items():
+            print(f"{rice}: {qty} kg")
+
+    def take_order(self):
+        rice_type = input("Enter rice type: ").title()
+
+        if rice_type not in self.stock:
+            print("Rice type not available.")
+            return
+
+        try:
+            qty = int(input("Enter quantity (kg): "))
+        except:
+            print("Invalid quantity.")
+            return
+
+        if qty > self.stock[rice_type]:
+            print("❌ Not enough stock!")
+        else:
+            self.stock[rice_type] -= qty
+            print(f"✅ Order successful! {qty} kg of {rice_type} sold.")
+
+            # Check low stock
+            if self.stock[rice_type] <= self.low_stock_limit:
+                print(f"⚠️ WARNING: {rice_type} stock is LOW ({self.stock[rice_type]} kg left)")
+
+    def restock(self):
+        rice_type = input("Enter rice type: ").title()
+
+        if rice_type not in self.stock:
+            print("Rice type not found.")
+            return
+
+        qty = int(input("Enter quantity to add: "))
+        self.stock[rice_type] += qty
+        print(f"✅ {rice_type} restocked.")
+
+# Main program
+store = RiceStore()
+
+while True:
+    print("\n--- RICE STORE MENU ---")
+    print("1. Show stock")
+    print("2. Take order")
+    print("3. Restock")
+    print("4. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        store.show_stock()
+    elif choice == "2":
+        store.take_order()
+    elif choice == "3":
+        store.restock()
+    elif choice == "4":
+        print("Goodbye!")
+        break
+    else:
+        print("Invalid choice.")
